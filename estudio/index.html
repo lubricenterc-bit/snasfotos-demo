@@ -24,6 +24,9 @@
 @media(max-width:999px){.side nav{flex-direction:row;overflow-x:auto;gap:18px;scrollbar-width:none}.side nav button{border:0;white-space:nowrap;gap:6px}.side nav::-webkit-scrollbar{display:none}}
 .main{background:var(--w);padding:clamp(22px,4vw,44px);min-height:640px}
 .pan{display:none}.pan.on{display:block}
+.ent>*{opacity:0;transform:translateY(12px);animation:rise .7s var(--e) forwards}.ent>*:nth-child(2){animation-delay:.06s}.ent>*:nth-child(3){animation-delay:.12s}.ent>*:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{to{opacity:1;transform:none}}
+.main{background-image:none}
 .ph2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding-bottom:22px;border-bottom:1.5px solid var(--ink)}
 .ph2 .cond{display:block;font-size:clamp(40px,5vw,64px)}
 .ph2 .wide{display:block;font-size:clamp(26px,3.4vw,42px)}
@@ -160,7 +163,7 @@ function render(){var s=S();
   '<div class="ct" style="margin-top:34px"><span class="cap">Otras sesiones</span><em>fuera de Navidad</em></div>'+(ups.map(function(x){return '<div class="row"><div><h4>'+esc(clientName(x.clientId)||x.phone)+'</h4><small>'+esc(x.type)+' · '+X.fmt(x.date)+' · '+x.time+'</small></div><span class="st '+(x.status==="confirmada"?"ok":"wait")+'">'+x.status+'</span></div>'}).join("")||'<p class="empty">Ninguna.</p>')}
  if(cur==="dir")h=hd("Línea","directa")+'<p class="up" style="margin-top:18px;color:var(--ink2)">Solo escriben aquí clientes con acceso.</p><div class="inbox"><div id="threads"></div><div class="conv"><div class="msgs" id="dm"></div><form id="df"><input id="di" placeholder="Responder…" autocomplete="off"><button class="btn sm">Enviar</button></form></div></div>';
  if(cur==="del")h=hd("Entregas por","Pixieset")+'<p class="up" style="margin-top:18px;color:var(--ink2)">Al marcar una galería como entregada, el cliente ve el enlace en su app y recibe un aviso.</p>'+s.deliveries.slice().sort(function(a,b){return a.status===b.status?(a.due<b.due?-1:1):(a.status==="pendiente"?-1:1)}).map(function(d){var ss=s.sessions.filter(function(x){return x.id===d.sessionId})[0];return '<div class="row"><div><h4>'+esc(clientName(ss.clientId)||ss.phone)+'</h4><small>'+esc(ss.type)+' · sesión '+X.fmt(ss.date)+'</small><small>'+(d.status==="entregada"?"Entregada "+X.fmt(d.due)+" · "+esc(d.link.replace("https://","")):"Estimada "+X.fmt(d.due))+'</small></div>'+(d.status==="entregada"?'<span class="it">Entregada</span>':'<button class="btn sm" data-dl="'+d.id+'">Marcar entregada</button>')+'</div>'}).join("");
- main.innerHTML='<div style="animation:fade .4s">'+h+'<p class="tr" style="margin-top:40px">Datos de ejemplo · se guardan solo en este navegador</p></div>';
+ main.innerHTML='<div class="ent">'+h+'<p class="tr" style="margin-top:40px">Datos de ejemplo · se guardan solo en este navegador</p></div>';
  s.pays.forEach(function(p){p.fresh=false});
  $$("[data-ok]").forEach(function(b){b.onclick=function(){confirmPay(b.dataset.ok)}});
  $$("[data-rv]").forEach(function(b){b.onclick=function(){toast("Se abre el comprobante para revisarlo.")}});
@@ -170,7 +173,8 @@ function render(){var s=S();
  $$("[data-nw]").forEach(function(b){b.onclick=function(){var o=S().codes[+b.dataset.nw];S().codes.unshift({c:X.genCode(),name:o.name,phone:o.phone,at:"ahora",st:"active",fresh:true});X.save();render();toast("Nuevo código emitido para "+o.name+".")}});
  $$("[data-d]").forEach(function(b){b.onclick=function(){aday=b.dataset.d;render()}});
  $$("[data-dl]").forEach(function(b){b.onclick=function(){deliver(b.dataset.dl)}});
- if(cur==="dir")threads()}
+ if(cur==="dir")threads();
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$$(".kp b").forEach(function(el){var m=el.textContent.match(/^(\d+)(%?)$/);if(!m)return;var to=+m[1],t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/900),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v+m[2];if(k<1)requestAnimationFrame(f)})(t0)})}
 function threads(){var s=S();if(!s.threads.length){$("#threads").innerHTML='<p class="empty">Sin mensajes.</p>';return}
  if(!openT||!s.threads.some(function(t){return t.id===openT}))openT=s.threads[0].id;
  $("#threads").innerHTML=s.threads.map(function(t){var l=t.msgs[t.msgs.length-1]||["",""];return '<button class="th'+(t.id===openT?" on":"")+(l[0]==="c"?" new":"")+'" data-th="'+t.id+'"><b>'+esc(t.name)+'</b><small>'+esc(l[1])+'</small></button>'}).join("");
