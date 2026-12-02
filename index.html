@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex,nofollow">
+<title>snasfotos · Clientes (demostración)</title>
+<meta name="description" content="Demostración de la app privada para clientes de snasfotos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.app{max-width:480px;min-height:100svh;margin:0 auto;background:var(--w);display:flex;flex-direction:column;position:relative}
+@media(min-width:520px){.app{box-shadow:0 0 0 1px var(--hair2),0 30px 80px -50px rgba(0,0,0,.35)}}
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--hair2);min-height:56px}
+.hd .back{font:700 9.5px/1 var(--a);font-stretch:112%;letter-spacing:.14em;text-transform:uppercase}
+.av{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 11px/1 var(--a);font-stretch:112%;letter-spacing:.04em}
+main{flex:1;display:flex;flex-direction:column;animation:fade .4s var(--e)}
+.pad{padding:22px 18px}
+.h1 .cond{display:block;font-size:52px}
+.h1 .wide{display:block;font-size:38px}
+.h3{font:400 42px/.86 var(--c);text-transform:uppercase;margin:10px 0 8px}
+.sub{font:400 10.5px/1.5 var(--a);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.foot{position:sticky;bottom:0;background:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--hair2);margin-top:auto}
+.hero{position:relative;background:var(--ink);color:#fff;padding:44px 22px 30px;overflow:hidden}
+.hero .star{position:absolute;right:-40px;top:-40px;width:200px;height:200px;color:rgba(255,255,255,.12)}
+.hero .cond{font-size:56px;display:block}
+.hero .wide{font-size:44px;display:block}
+.hero p{margin-top:18px;color:rgba(255,255,255,.7);font-size:13px;max-width:330px}
+.choice{display:grid;gap:10px;padding:22px 18px}
+.choice small{display:block;text-align:center;margin-top:6px}
+.sso{display:grid;gap:10px}
+.sso button{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;font:500 15px/1 -apple-system,"Segoe UI",Roboto,var(--a);border:1px solid #DADCE0;background:#fff;color:#1F1F1F}
+.sso button.apple{background:#000;border-color:#000;color:#fff}
+.sso svg{width:18px;height:18px}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--mute);font:400 9px/1 var(--a);letter-spacing:.3em;text-transform:uppercase}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--hair)}
+.hint{margin-top:16px;padding:12px 14px;background:var(--soft);font-size:12px;color:var(--ink2);line-height:1.55}
+.hint b{font-weight:700;color:var(--ink)}
+.sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;animation:fade .3s}
+.sheet{width:100%;max-width:480px;background:#fff;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .4s var(--e)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .g{display:flex;align-items:center;gap:10px;font:500 15px/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;color:#1F1F1F;margin-bottom:16px}
+.acct{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;width:100%;padding:12px 0;border-top:1px solid #E8EAED;text-align:left;font:400 14px/1.3 -apple-system,"Segoe UI",Roboto,sans-serif;color:#1F1F1F}
+.acct i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#E8F0FE;color:#1A73E8;font-style:normal;font-weight:600}
+.acct small{display:block;color:#5F6368;font-size:12.5px}
+/* chat */
+.msgs{display:flex;flex-direction:column;gap:7px;padding:16px 14px}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:13px 14px;background:var(--soft);border-radius:18px 18px 18px 4px}
+.typing i{width:4px;height:4px;border-radius:50%;background:var(--mute);animation:bl 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bl{50%{opacity:.2}}
+.opts{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--hair2);margin-top:auto}
+.opts button{display:flex;width:100%;justify-content:space-between;padding:14px 18px;font:700 10.5px/1.2 var(--a);font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--hair2);text-align:left}
+.opts button:first-child{border-top:0}
+.opts button:after{content:"→";font-weight:400;color:var(--mute)}
+/* selección */
+.list{border-top:1px solid var(--ink)}
+.opt{display:grid;grid-template-columns:1fr 12px;gap:12px;align-items:center;width:100%;padding:13px 0;border-bottom:1px solid var(--hair);text-align:left}
+.opt b{display:block;font:800 13.5px/1.2 var(--a);font-stretch:125%;text-transform:uppercase}
+.opt small{font-size:11.5px;color:var(--mute)}
+.opt .ck{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink)}
+.opt.on .ck{background:var(--ink)}
+.dates{display:flex;border-bottom:1px solid var(--ink);margin-top:18px}
+.dt{flex:1;padding:6px 0 11px;text-align:center;border-bottom:3px solid transparent;margin-bottom:-1px}
+.dt small{display:block;font:700 9px/1 var(--a);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dt b{display:block;font:800 24px/1.2 var(--a);font-stretch:125%}
+.dt span{display:block;font-size:10px;color:var(--mute)}
+.dt.on{border-color:var(--ink)}
+.dt.full{opacity:.3;pointer-events:none}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--hair2)}
+.sl{padding:12px 0;font:600 13px/1 var(--a);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--hair2)}
+.sl.on{background:var(--ink);color:#fff}
+.sl:disabled{color:#CFCFCC;text-decoration:line-through;cursor:not-allowed}
+.pm{border-top:1px solid var(--ink)}
+.pm button{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 0;border-bottom:1px solid var(--hair);text-align:left}
+.pm i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink)}
+.pm button.on i{background:var(--ink)}
+.pm b{font:800 12.5px/1.2 var(--a);font-stretch:112%;text-transform:uppercase}
+.pm small{font-size:11px;color:var(--mute)}
+.upl{margin-top:12px;width:100%;padding:13px 0;border:1px dashed var(--ink);font:700 9.5px/1 var(--a);font-stretch:112%;letter-spacing:.14em;text-transform:uppercase}
+.upl.done{border-style:solid;background:var(--ink);color:#fff}
+.chk{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:12px;color:var(--ink2);line-height:1.5}
+.chk input{margin-top:3px;accent-color:#0E0E0E}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 22px}
+.mk{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;margin-bottom:22px}
+.mk svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.mk.wait{border-color:var(--hair)}.mk.wait svg{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center h3{font:400 50px/.86 var(--c);text-transform:uppercase}
+.center p{font-size:13px;color:var(--ink2);margin:14px 0 18px}
+.ticket{position:relative;background:var(--ink);color:#fff;padding:22px 20px;margin:6px 0 16px}
+.ticket .tr{color:rgba(255,255,255,.55)}
+.ticket .cd{display:block;margin:14px 0 10px;font:800 26px/1 var(--a);font-stretch:118%;letter-spacing:.14em}
+.ticket small{display:block;font-size:11px;color:rgba(255,255,255,.65);line-height:1.5}
+.ticket .star{position:absolute;right:16px;top:16px;width:30px;height:30px}
+/* interior */
+.tabbar{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair);background:#fff;padding-bottom:env(safe-area-inset-bottom);margin-top:auto}
+.tabbar a{padding:11px 0 12px;font:700 8px/1 var(--a);font-stretch:112%;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:grid;justify-items:center;gap:6px;text-decoration:none}
+.tabbar svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5}
+.tabbar a.on{color:var(--ink)}
+.member{position:relative;margin:16px 0 22px;background:var(--ink);color:#fff;padding:18px;aspect-ratio:1.62;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.member .logo{color:#fff;font-size:17px}
+.member .tr{color:rgba(255,255,255,.55)}
+.member b{font:800 15px/1.2 var(--a);font-stretch:125%;text-transform:uppercase}
+.member .star{position:absolute;right:-26px;bottom:-26px;width:130px;height:130px;color:rgba(255,255,255,.14)}
+.blk{border-top:1px solid var(--ink);padding:12px 0 18px}
+.blk .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.count{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 4px}
+.count div{border-left:1px solid var(--hair);padding-left:10px}
+.count div:first-child{border-left:0;padding-left:0}
+.count b{display:block;font:800 30px/1 var(--a);font-stretch:125%;font-variant-numeric:tabular-nums}
+.count span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 22px}
+.card{border-bottom:1px solid var(--hair);padding:16px 0}
+.card .row1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h4{font:400 30px/.9 var(--c);text-transform:uppercase}
+.card .meta{margin-top:6px}
+.card .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+.secT{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 8px;border-bottom:1px solid var(--ink)}
+.cal{margin-top:10px}
+.cal .mh{display:flex;justify-content:space-between;align-items:center;padding:8px 0 14px}
+.cal .mh button{font:400 22px/1 var(--c);padding:4px 10px}
+.cal .mh b{font:400 34px/.9 var(--c);text-transform:uppercase}
+.cal .gr{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--ink)}
+.cal .dn{padding:8px 0;text-align:center;font:700 8.5px/1 var(--a);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--hair2)}
+.cal .d{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-bottom:1px solid var(--hair2);font:600 13px/1 var(--a);font-variant-numeric:tabular-nums;position:relative}
+.cal .d.out{color:#D4D4D2}
+.cal .d.today{text-decoration:underline;text-underline-offset:4px}
+.cal .d.sel{background:var(--ink);color:#fff}
+.cal .d .dots{display:flex;gap:3px;height:5px}
+.cal .d .dots i{width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.cal .d .dots i.dl{background:transparent;border:1px solid var(--ink)}
+.cal .d .dots i.xm{background:#9A9A98}
+.cal .d.sel .dots i{background:#fff;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.legend i.dl{background:transparent;border:1px solid var(--ink)}
+.legend i.xm{background:#9A9A98}
+.dl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--hair);align-items:start}
+.dl-row h4{font:800 13px/1.2 var(--a);font-stretch:112%;text-transform:uppercase}
+.dl-row small{display:block;color:var(--mute);font-size:11.5px;line-height:1.55}
+.dl-row .link{display:block;margin-top:6px;font:italic 400 15px/1.3 var(--c);color:var(--ink);word-break:break-all}
+.thread{display:flex;flex-direction:column;flex:1;min-height:0}
+.thread .msgs{flex:1}
+.thread form{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--hair2)}
+.thread input{flex:1;border:1px solid var(--hair);padding:11px 12px;font-size:15px;outline:none;border-radius:0}
+.prov{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair2);font-size:13px}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demostración · no es el sitio oficial de snasfotos · <a href="estudio/">ver el estudio</a></div>
+<div class="app" id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 100 100"><g transform="translate(50 50)" stroke="currentColor" stroke-width="2.4"><line y1="-48" y2="48"/><line y1="-48" y2="48" transform="rotate(11.25)"/><line y1="-48" y2="48" transform="rotate(22.5)"/><line y1="-48" y2="48" transform="rotate(33.75)"/><line y1="-48" y2="48" transform="rotate(45)"/><line y1="-48" y2="48" transform="rotate(56.25)"/><line y1="-48" y2="48" transform="rotate(67.5)"/><line y1="-48" y2="48" transform="rotate(78.75)"/><line y1="-48" y2="48" transform="rotate(90)"/><line y1="-48" y2="48" transform="rotate(101.25)"/><line y1="-48" y2="48" transform="rotate(112.5)"/><line y1="-48" y2="48" transform="rotate(123.75)"/><line y1="-48" y2="48" transform="rotate(135)"/><line y1="-48" y2="48" transform="rotate(146.25)"/><line y1="-48" y2="48" transform="rotate(157.5)"/><line y1="-48" y2="48" transform="rotate(168.75)"/></g></symbol></defs></svg>
+<script src="assets/store.js"></script>
+<script>
+(function(){
+"use strict";
+var D=document,X=window.SNAS,app=D.getElementById("app");
+function $(s,c){return(c||D).querySelector(s)}function $$(s,c){return Array.prototype.slice.call((c||D).querySelectorAll(s))}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,tT;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("on")},3000)}
+function star(c){return '<svg class="star '+(c||"")+'"><use href="#star"/></svg>'}
+var GLOGO='<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+var ALOGO='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-.9-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>';
+var S=function(){return X.S};
+function me(){var s=S();return s.me?s.clients.filter(function(c){return c.id===s.me})[0]:null}
+function go(h){if(location.hash===h)route();else location.hash=h}
+function head(left,right){return '<header class="hd">'+(left||'<a class="logo" href="#/">snas<i>fotos.</i></a>')+(right||'<span class="tr">Clientes</span>')+'</header>'}
+function backBtn(h,t){return '<a class="back" href="'+h+'" style="text-decoration:none">← '+(t||"Volver")+'</a>'}
+
+/* ======== bienvenida ======== */
+function welcome(){app.innerHTML=head()+'<main><section class="hero">'+star()+'<span class="tr" style="color:rgba(255,255,255,.55)">Espacio privado</span><div style="margin-top:14px"><span class="cond">Bienvenida a</span><span class="wide">snasfotos</span></div><p>Tus sesiones, tus entregas y una línea directa con Luis y Stephany. Solo para clientes.</p></section>'+
+ '<div class="choice"><a class="btn full" href="#/entrar">Soy cliente · Entrar</a><a class="btn lt full" href="#/asistente">Quiero reservar una sesión</a><small class="it mute">¿Ya reservaste y tienes un código? <a href="#/activar">Actívalo aquí</a></small></div>'+
+ '<div class="pad" style="padding-top:4px"><div class="hint"><b>Cómo funciona.</b> Cualquier persona puede escribirle al asistente. El acceso a la app llega solo cuando una reserva queda confirmada; los clientes de siempre entran con Google, Apple o su contraseña.</div></div></main>'}
+
+/* ======== entrar ======== */
+function login(){app.innerHTML=head(backBtn("#/"))+'<main><div class="pad"><span class="cap">Solo clientes</span><h1 class="h3">Entrar</h1><p class="sub">Con la cuenta que usaste al registrarte</p>'+
+ '<div class="sso"><button id="g">'+GLOGO+'Continuar con Google</button><button class="apple" id="ap">'+ALOGO+'Continuar con Apple</button></div><div class="or">o</div>'+
+ '<div class="fld"><label for="em">Correo</label><input id="em" type="email" autocomplete="email"></div><div class="fld"><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password"></div><p class="err" id="err" role="alert"></p>'+
+ '<button class="btn full" id="go">Entrar</button><p class="it mute" style="margin-top:16px;text-align:center">¿Primera vez? Tu acceso llega con un código al confirmar tu reserva. <a href="#/activar">Activar código</a></p>'+
+ '<div class="hint"><b>Demostración.</b> Google entra como Valentina Rojas y Apple como Carolina Suárez, dos clientas que ya compraron antes.</div></div></main>';
+ $("#g").onclick=function(){ssoSheet("google",function(email){signInEmail(email,"google")})};
+ $("#ap").onclick=function(){ssoSheet("apple",function(email){signInEmail(email,"apple")})};
+ $("#go").onclick=function(){var e=$("#em").value.trim().toLowerCase(),p=$("#pw").value,c=S().clients.filter(function(x){return x.email.toLowerCase()===e})[0];
+  if(!c){$("#err").textContent="Ese correo no es cliente de snasfotos.";return}
+  if(!c.pw){$("#err").textContent="Esta cuenta entra con "+(c.providers[0]==="apple"?"Apple":"Google")+".";return}
+  if(c.pw!==p){$("#err").textContent="La contraseña no coincide.";return}
+  enter(c)}}
+function ssoSheet(kind,cb,opts){opts=opts||{};var bg=D.createElement("div");bg.className="sheet-bg";
+ var accts=kind==="google"?[["valentina.rojas@gmail.com","Valentina Rojas"],["otra.persona@gmail.com","Otra persona"]]:[["carolina.suarez@icloud.com","Carolina Suárez"]];
+ if(opts.email)accts.unshift([opts.email,opts.name||opts.email]);
+ bg.innerHTML='<div class="sheet" role="dialog" aria-label="'+(kind==="google"?"Google":"Apple")+'"><div class="g">'+(kind==="google"?GLOGO:'<span style="color:#000">'+ALOGO+'</span>')+(kind==="google"?"Elige una cuenta para continuar a snasfotos":"Iniciar sesión con Apple ID")+'</div>'+
+  accts.map(function(a,i){return '<button class="acct" data-i="'+i+'"><i>'+esc(a[1][0])+'</i><span>'+esc(a[1])+'<small>'+esc(a[0])+'</small></span></button>'}).join("")+
+  '<p class="mute" style="font-size:11px;margin-top:12px">Simulación: en la versión real se abre la ventana oficial de '+(kind==="google"?"Google":"Apple")+'.</p><button class="btn lt full" style="margin-top:12px" id="cx">Cancelar</button></div>';
+ D.body.appendChild(bg);bg.onclick=function(e){if(e.target===bg)bg.remove()};$("#cx",bg).onclick=function(){bg.remove()};
+ $$(".acct",bg).forEach(function(b){b.onclick=function(){bg.remove();cb(accts[+b.dataset.i][0])}})}
+function signInEmail(email,prov){var c=S().clients.filter(function(x){return x.email.toLowerCase()===email.toLowerCase()})[0];
+ if(!c){toast("Ese correo no es cliente de snasfotos. Si ya reservaste, activa tu código.");return}
+ if(c.providers.indexOf(prov)<0){c.providers.push(prov);X.save()}
+ enter(c)}
+function enter(c){S().me=c.id;X.save();go("#/app/inicio");toast("Hola, "+c.name.split(" ")[0]+".")}
+
+/* ======== activar código ======== */
+var act={code:null,phone:""};
+function activate(){app.innerHTML=head(backBtn("#/"))+'<main><div class="pad"><span class="cap">Clientes nuevos</span><h1 class="h3">Activa tu acceso</h1><p class="sub">Con el código que recibiste por WhatsApp al confirmar tu reserva</p>'+
+ '<div class="fld"><label for="ph">WhatsApp</label><input id="ph" inputmode="tel" placeholder="+58 412 000 0000" value="'+esc(act.phone||sessionStorage.getItem("snas-phone")||"")+'"></div>'+
+ '<div class="fld"><label for="cd">Código de acceso</label><input id="cd" class="code" placeholder="XXXXX-XXXXX" maxlength="11" autocapitalize="characters" autocomplete="one-time-code" value="'+esc(act.code||"")+'"></div><p class="err" id="err" role="alert"></p>'+
+ '<button class="btn full" id="chk">Validar código</button></div></main>';
+ $("#cd").addEventListener("input",function(){var v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10);this.value=v.length>5?v.slice(0,5)+"-"+v.slice(5):v});
+ $("#chk").onclick=function(){var c=$("#cd").value.trim(),p=X.digits($("#ph").value),e=$("#err"),r=S().codes.filter(function(x){return x.c===c})[0];
+  if(!r){e.textContent="Ese código no existe. Revisa el mensaje de WhatsApp.";return}
+  if(r.st==="expired"){e.textContent="Este código venció. Pide uno nuevo a snasfotos.";return}
+  if(r.st==="revoked"){e.textContent="Este código fue revocado.";return}
+  if(r.st==="used"){e.textContent="Este código ya se usó. Entra con tu cuenta.";return}
+  if(X.digits(r.phone)!==p){e.textContent="El código no corresponde a este número.";return}
+  act={code:c,phone:$("#ph").value.trim(),rec:r};chooseAccess()}}
+function chooseAccess(){var r=act.rec;app.innerHTML=head(backBtn("#/activar"))+'<main><div class="pad"><span class="cap">Código válido</span><h1 class="h3">Hola, '+esc(r.name.split(" ")[0])+'</h1><p class="sub">Elige cómo vas a entrar desde ahora</p>'+
+ '<div class="sso"><button id="g">'+GLOGO+'Continuar con Google</button><button class="apple" id="ap">'+ALOGO+'Continuar con Apple</button></div><div class="or">o crea una contraseña</div>'+
+ '<div class="fld"><label for="em">Correo</label><input id="em" type="email" autocomplete="email"></div><div class="fld"><label for="pw">Contraseña</label><input id="pw" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password"></div><p class="err" id="err" role="alert"></p><button class="btn full" id="go">Crear mi acceso</button></div></main>';
+ var slug=r.name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]+/g,".").replace(/^\.|\.$/g,"");
+ $("#g").onclick=function(){ssoSheet("google",function(em){finish(em,"google")},{email:slug+"@gmail.com",name:r.name})};
+ $("#ap").onclick=function(){ssoSheet("apple",function(em){finish(em,"apple")},{email:slug+"@icloud.com",name:r.name})};
+ $("#go").onclick=function(){var em=$("#em").value.trim(),pw=$("#pw").value;if(!/^\S+@\S+\.\S+$/.test(em)){$("#err").textContent="Escribe un correo válido.";return}if(pw.length<8){$("#err").textContent="La contraseña debe tener al menos 8 caracteres.";return}finish(em,"password",pw)}}
+function finish(email,prov,pw){var s=S(),r=act.rec;
+ if(s.clients.some(function(c){return c.email.toLowerCase()===email.toLowerCase()})){toast("Ese correo ya tiene cuenta. Entra desde «Soy cliente».");return}
+ var n=String(s.clients.length+147).padStart(4,"0"),c={id:X.uid("c"),name:r.name,email:email,phone:r.phone,providers:[prov],since:X.iso(new Date()),no:n};if(pw)c.pw=pw;
+ s.clients.push(c);r.st="used";
+ s.sessions.forEach(function(x){if(!x.clientId&&X.digits(x.phone)===X.digits(r.phone))x.clientId=c.id});
+ s.threads.unshift({id:c.id,name:c.name,msgs:[["s","Hola "+c.name.split(" ")[0]+", bienvenida a snasfotos. Este es nuestro canal directo."]]});
+ sessionStorage.removeItem("snas-phone");X.save();enter(c)}
+
+/* ======== asistente para leads ======== */
+var chat={gen:0};
+function assistant(){app.innerHTML=head(backBtn("#/"),'<a class="tr" href="#/entrar" style="text-decoration:none">Ya soy cliente</a>')+'<main><div style="text-align:center;padding:20px 0 0">'+star("")+'</div><div class="msgs" id="msgs"></div><div class="opts" id="opts"></div></main>';
+ var st=$(".star",app);st.style.cssText="width:36px;height:36px;margin:0 auto";chat.gen++;
+ bot(["Hola, bienvenida a snasfotos. Soy el asistente de Luis y Stephany.","¿Qué tienes en mente?"],menu)}
+function add(cls,h){var m=$("#msgs");if(!m)return;var b=D.createElement("div");b.className="b "+cls;b.innerHTML=h;m.appendChild(b);scrollTo(0,D.body.scrollHeight)}
+function bot(lines,then){var g=chat.gen,o=$("#opts");o.innerHTML="";var i=0;(function n(){if(g!==chat.gen||!$("#msgs"))return;if(i>=lines.length){then&&then();return}var ty=D.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";$("#msgs").appendChild(ty);
+ setTimeout(function(){ty.remove();if(g!==chat.gen)return;add("bot",lines[i]);i++;setTimeout(n,240)},RM?40:Math.min(1100,450+lines[i].length*6))})()}
+function choose(list){var o=$("#opts");o.innerHTML="";list.forEach(function(x){var b=D.createElement("button");b.textContent=x[0];b.onclick=function(){o.innerHTML="";if(!x[2])add("me",esc(x[0]));x[1]()};o.appendChild(b)})}
+function menu(){choose([["Una sesión de Navidad",xmas],["Nuestra boda",wed],["Fotografía para mi marca",brand],["Ya soy cliente",function(){go("#/entrar")},true]])}
+function again(){choose([["Volver al inicio",function(){go("#/")},true]])}
+function xmas(){bot(["Las minisesiones de Navidad duran veinte minutos en estudio, con tres sets para elegir.","Incluyen quince fotografías editadas a mano. La inversión es de <b>180 USD</b> y se reserva con un anticipo de <b>90 USD</b>.","¿Te muestro los horarios?"],function(){choose([["Sí, reservar",function(){bk=newBk(true);go("#/reservar")}],["Es más de lo que esperaba",function(){bot(["Lo entendemos. Si más adelante te animas, aquí estaremos. Felices fiestas."],function(){add("note","El asistente atendió esta consulta. No se crea usuario.");S().leads.filtN++;X.save();again()})}]])})}
+function wed(){bot(["Qué alegría. Las bodas las atendemos personalmente desde SNAS Bodas.","Nuestras coberturas comienzan en <b>2.800 USD</b>. ¿Está dentro de lo que imaginan?"],function(){choose([["Sí, encaja",function(){bot(["Maravilloso. Stephany les escribirá personalmente hoy."],function(){add("note","Pasa a atención personal. Tendrá usuario cuando reserve.");S().vips.unshift({name:"Nueva novia",meta:"SNAS Bodas · superó el filtro",sum:"Confirmó el rango de inversión desde la app.",fresh:true});X.save();again()})}],["Es más de lo previsto",function(){bot(["Gracias por contarnos. Nuestra sesión preboda puede ser una hermosa forma de empezar."],function(){add("note","No superó el filtro. Atendido sin ocupar su tiempo.");S().leads.filtN++;X.save();again()})}]])})}
+function brand(){bot(["Trabajamos fotoproducto, catálogos y campañas. Los proyectos comienzan en <b>600 USD</b>. ¿Está dentro de lo previsto?"],function(){choose([["Sí",function(){bot(["Luis te enviará una propuesta formal en menos de veinticuatro horas."],function(){add("note","Marca calificada: pasa a atención personal.");again()})}],["Por ahora no",function(){bot(["Sin problema. Te avisaremos cuando abramos fechas para marcas."],again)}]])})}
+
+/* ======== reservar (lead o cliente) ======== */
+var bk=null;
+function newBk(lead){return{lead:lead,type:lead?"xmas":null,set:null,date:null,time:null,note:"",name:"",phone:"",terms:false,method:null,receipt:false,step:0}}
+var PM={zelle:["Zelle","USD"],binance:["Binance","USDT"],wise:["Wise","EUR o USD"],bank:["Banco nacional","Bolívares"]};
+function typeOf(id){return X.TYPES.filter(function(t){return t.id===id})[0]}
+function freeOn(d){return X.TIMES.filter(function(t){return !S().taken[d+"|"+t]}).length}
+function booking(){var c=me();if(!bk)bk=newBk(!c);if(!bk.lead&&!c){go("#/entrar");return}
+ var steps=bk.lead?3:3,back=bk.step===0?(bk.lead?"#/asistente":"#/app/sesiones"):null;
+ app.innerHTML=head(back?backBtn(back):'<button class="back" id="bb">← Volver</button>','<span class="tr">0'+(bk.step+1)+' / 0'+steps+'</span>')+'<main><div class="pad" id="bkp"></div><div class="foot"><button class="btn full" id="nx" disabled>Continuar</button></div></main>';
+ var bb=$("#bb");if(bb)bb.onclick=function(){bk.step--;booking()};
+ var el=$("#bkp"),nx=$("#nx"),tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+ if(bk.step===0){var t=bk.type?typeOf(bk.type):null;
+  el.innerHTML=(bk.lead?'<span class="cap">Minisesión de Navidad</span><h1 class="h3">Set, día y hora</h1>':'<span class="cap">Nueva sesión</span><h1 class="h3">¿Qué sesión?</h1><div class="list">'+X.TYPES.map(function(x){return '<button class="opt'+(bk.type===x.id?" on":"")+'" data-t="'+x.id+'"><span><b>'+x.n+'</b><small>'+x.d+'</small></span><span class="ck"></span></button>'}).join("")+'</div>')+
+  (bk.type==="xmas"?'<p class="sub" style="margin-top:18px">Set</p><div class="list">'+X.SETS.map(function(s){return '<button class="opt'+(bk.set===s?" on":"")+'" data-s="'+s+'"><span><b>'+s+'</b></span><span class="ck"></span></button>'}).join("")+'</div>'+
+   (bk.set?'<div class="dates">'+X.XMAS.map(function(d){var dd=X.parse(d),f=freeOn(d);return '<button class="dt'+(bk.date===d?" on":"")+(f?"":" full")+'" data-d="'+d+'"><small>'+X.DIA[dd.getDay()]+'</small><b>'+dd.getDate()+'</b><span>'+(f?f+" libres":"completo")+'</span></button>'}).join("")+'</div>':''):
+   (bk.type?'<div class="fld" style="margin-top:18px"><label for="dd">Fecha</label><input type="date" id="dd" min="'+X.iso(tomorrow)+'" value="'+(bk.date||"")+'"></div>':''))+
+  (bk.date?'<div class="slots">'+X.TIMES.map(function(h){var tk=bk.type==="xmas"&&S().taken[bk.date+"|"+h];return '<button class="sl'+(bk.time===h?" on":"")+'" data-h="'+h+'"'+(tk?" disabled":"")+'>'+h+'</button>'}).join("")+'</div>':'');
+  $$("[data-t]",el).forEach(function(b){b.onclick=function(){bk.type=b.dataset.t;bk.set=null;bk.date=null;bk.time=null;booking()}});
+  $$("[data-s]",el).forEach(function(b){b.onclick=function(){bk.set=b.dataset.s;booking()}});
+  $$("[data-d]",el).forEach(function(b){b.onclick=function(){bk.date=b.dataset.d;bk.time=null;booking()}});
+  var dd=$("#dd");if(dd)dd.onchange=function(){if(dd.value&&dd.value>=dd.min){bk.date=dd.value;bk.time=null;booking()}};
+  $$("[data-h]",el).forEach(function(b){b.onclick=function(){bk.time=b.dataset.h;booking()}});
+  nx.disabled=!(bk.type&&bk.date&&bk.time&&(bk.type!=="xmas"||bk.set))}
+ if(bk.step===1){if(bk.lead){el.innerHTML='<span class="cap">Tus datos</span><h1 class="h3">¿Quién reserva?</h1><p class="sub">Tu número será tu llave de acceso</p><div class="fld"><label for="n">Nombre y apellido</label><input id="n" autocomplete="name" value="'+esc(bk.name)+'"></div><div class="fld"><label for="p">WhatsApp</label><input id="p" inputmode="tel" placeholder="+58 412 000 0000" value="'+esc(bk.phone)+'"></div><label class="chk"><input type="checkbox" id="t"'+(bk.terms?" checked":"")+'><span>Entiendo que el anticipo confirma mi horario y no se reembolsa si cancelo.</span></label>';
+   var u=function(){bk.name=$("#n").value.trim();bk.phone=$("#p").value.trim();bk.terms=$("#t").checked;nx.disabled=!(bk.name.length>2&&X.digits(bk.phone).length>=10&&bk.terms)};$$("input",el).forEach(function(i){i.oninput=u;i.onchange=u});u()}
+  else{el.innerHTML='<span class="cap">Detalles</span><h1 class="h3">Cuéntanos</h1><p class="sub">Opcional: ideas, personas, mascotas</p><div class="fld"><label for="no">Nota para Luis y Stephany</label><textarea id="no">'+esc(bk.note)+'</textarea></div><label class="chk"><input type="checkbox" id="t"'+(bk.terms?" checked":"")+'><span>Entiendo que el anticipo confirma mi horario y no se reembolsa si cancelo.</span></label>';
+   var u2=function(){bk.note=$("#no").value;bk.terms=$("#t").checked;nx.disabled=!bk.terms};$("#no").oninput=u2;$("#t").onchange=u2;u2()}}
+ if(bk.step===2){var t2=typeOf(bk.type);el.innerHTML='<span class="cap">Último paso</span><h1 class="h3">Tu anticipo</h1><div class="ledger" style="margin-top:14px"><div><span>'+t2.n+(bk.set?" · "+bk.set:"")+'</span><b>'+X.fmt(bk.date)+' · '+bk.time+'</b></div><div><span>Anticipo</span><b>'+t2.dep+'</b></div></div><div class="pm">'+Object.keys(PM).map(function(k){return '<button data-m="'+k+'" class="'+(bk.method===k?"on":"")+'"><i></i><b>'+PM[k][0]+'</b><small>'+PM[k][1]+'</small></button>'}).join("")+'</div>'+(bk.method?'<button class="upl'+(bk.receipt?" done":"")+'" id="up">'+(bk.receipt?"Comprobante recibido":"Subir comprobante")+'</button>':'');
+  $$("[data-m]",el).forEach(function(b){b.onclick=function(){bk.method=b.dataset.m;bk.receipt=false;booking()}});var up=$("#up");if(up)up.onclick=function(){bk.receipt=true;booking()};
+  nx.textContent="Enviar reserva";nx.disabled=!(bk.method&&bk.receipt)}
+ nx.onclick=function(){if(nx.disabled)return;if(bk.step<2){bk.step++;booking();scrollTo(0,0)}else submitBk()}}
+function submitBk(){var s=S(),c=me(),t=typeOf(bk.type),key=bk.date+"|"+bk.time;
+ if(bk.type==="xmas"&&s.taken[key]){toast("Ese horario se acaba de ocupar. Elige otro.");bk.step=0;bk.time=null;booking();return}
+ if(bk.type==="xmas")s.taken[key]=c?c.id:bk.name;
+ var sid=X.uid("s");
+ if(c){s.sessions.push({id:sid,clientId:c.id,type:t.n,set:bk.set||"",date:bk.date,time:bk.time,status:"por confirmar",note:bk.note})}
+ s.pays.unshift({id:X.uid("p"),clientId:c?c.id:null,sessionId:c?sid:null,name:c?c.name:bk.name,phone:c?c.phone:bk.phone,type:t.n,set:bk.set||"",date:bk.date,time:bk.time,method:PM[bk.method][0],at:Date.now(),fresh:true});
+ X.save();
+ if(c){bk=null;go("#/app/sesiones");toast("Reserva enviada. Te avisamos cuando confirmemos el anticipo.")}
+ else{sessionStorage.setItem("snas-phone",bk.phone);sessionStorage.setItem("snas-name",bk.name);bk=null;go("#/espera")}}
+
+/* ======== espera y código (lead) ======== */
+function waiting(){var ph=sessionStorage.getItem("snas-phone"),nm=sessionStorage.getItem("snas-name")||"";if(!ph){go("#/");return}
+ var r=S().codes.filter(function(x){return X.digits(x.phone)===X.digits(ph)&&x.st==="active"})[0];
+ if(r){app.innerHTML=head()+'<main><div class="center"><span class="cap">Reserva confirmada</span><h3 style="margin-top:10px">Tu código</h3><p>Este código es tu llave para entrar al espacio privado de clientes. También te llegó por WhatsApp.</p><div class="ticket">'+star()+'<span class="tr">Código de acceso</span><span class="cd" id="tcode">'+r.c+'</span><small>Un solo uso · válido 72 horas · ligado a '+esc(r.phone)+'</small></div><button class="btn full" id="ac">Activar mi acceso</button></div></main>';
+  $("#ac").onclick=function(){act={code:r.c,phone:r.phone};go("#/activar")};return}
+ app.innerHTML=head()+'<main><div class="center"><div class="mk wait"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg></div><span class="cap">Reserva recibida</span><h3 style="margin-top:10px">Gracias'+(nm?", "+esc(nm.split(" ")[0]):"")+'</h3><p>Luis y Stephany están confirmando tu anticipo. Cuando lo hagan, aquí y por WhatsApp aparecerá tu código para entrar a snasfotos.</p><a class="lnk" href="estudio/#pay" target="_blank" rel="noopener">Demostración: abrir el estudio y confirmarlo →</a></div></main>'}
+
+/* ======== interior ======== */
+var TABS=[["inicio","Inicio",'<path d="M4 11l8-7 8 7v9H4z"/>'],["sesiones","Sesiones",'<rect x="3" y="7" width="18" height="13"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>'],["calendario","Calendario",'<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["entregas","Entregas",'<rect x="4" y="4" width="16" height="16"/><path d="M4 16l5-5 4 4 3-3 4 4"/>'],["directo","Directo",'<path d="M4 5h16v11H9l-5 4z"/>']];
+function shell(tab,inner){var c=me();app.innerHTML=head(null,'<a class="av" href="#/app/perfil" aria-label="Perfil" style="text-decoration:none">'+esc(c.name.split(" ").map(function(w){return w[0]}).join("").slice(0,2))+'</a>')+'<main>'+inner+'<nav class="tabbar">'+TABS.map(function(t){return '<a href="#/app/'+t[0]+'" class="'+(t[0]===tab?"on":"")+'"><svg viewBox="0 0 24 24">'+t[2]+'</svg>'+t[1]+'</a>'}).join("")+'</nav></main>'}
+function mySessions(){var c=me();return S().sessions.filter(function(x){return x.clientId===c.id}).sort(function(a,b){return(a.date+a.time)<(b.date+b.time)?-1:1})}
+function when(x){return X.parse(x.date).getTime()+(+x.time.slice(0,2))*36e5+(+x.time.slice(3))*6e4}
+function delOf(sid){return S().deliveries.filter(function(d){return d.sessionId===sid})[0]}
+function stTag(s){return s==="confirmada"?'<span class="st ok">Confirmada</span>':s==="por confirmar"?'<span class="st wait">Anticipo por confirmar</span>':'<span class="st">Realizada</span>'}
+function home(){var c=me(),ss=mySessions(),now=Date.now(),next=ss.filter(function(x){return when(x)>now&&x.status!=="realizada"})[0];
+ var dls=S().deliveries.filter(function(d){return ss.some(function(x){return x.id===d.sessionId})&&d.status==="pendiente"}).sort(function(a,b){return a.due<b.due?-1:1})[0];
+ var cnt="";if(next){var ms=Math.max(0,when(next)-now);cnt='<div class="count"><div><b>'+Math.floor(ms/864e5)+'</b><span>días</span></div><div><b>'+Math.floor(ms%864e5/36e5)+'</b><span>horas</span></div><div><b>'+Math.floor(ms%36e5/6e4)+'</b><span>min</span></div></div>'}
+ shell("inicio",'<div class="pad"><span class="cap">Bienvenida</span><span class="cond" style="display:block;font-size:50px;margin-top:8px">'+esc(c.name.split(" ")[0])+'</span>'+
+  '<div class="member"><span class="logo">snas<i>fotos.</i></span><div><span class="tr">Cliente</span><b style="display:block;margin-top:6px">'+esc(c.name)+'</b></div><div style="display:flex;justify-content:space-between"><span class="tr">Nº '+esc(c.no)+'</span><span class="tr">Desde '+X.MESL[X.parse(c.since).getMonth()].slice(0,3)+' '+X.parse(c.since).getFullYear()+'</span></div>'+star()+'</div>'+
+  '<div class="blk"><div class="row1"><span class="cap">Próxima sesión</span>'+(next?stTag(next.status):"")+'</div>'+(next?'<p class="up" style="margin-top:6px"><b>'+esc(next.type)+(next.set?" · "+esc(next.set):"")+'</b><br>'+X.fmt(next.date,true)+' · '+next.time+'</p>'+cnt:'<p class="empty">No tienes sesiones próximas.</p>')+'</div>'+
+  '<div class="qa"><a class="btn" href="#/app/reservar">Reservar sesión</a>'+(next?'<button class="btn lt" id="ics">Agregar al calendario</button>':'<a class="btn lt" href="#/app/calendario">Calendario</a>')+'</div>'+
+  '<div class="blk"><div class="row1"><span class="cap">Próxima entrega</span><a class="lnk lt" href="#/app/entregas">Ver todas</a></div>'+(dls?'<p class="up" style="margin-top:6px"><b>Estimada para '+X.fmt(dls.due)+'</b><br>'+esc(S().sessions.filter(function(x){return x.id===dls.sessionId})[0].type)+'</p>':'<p class="empty">Todas tus galerías están entregadas.</p>')+'</div></div>');
+ var ic=$("#ics");if(ic)ic.onclick=function(){X.ics(next,"Sesión snasfotos · "+next.type);toast("Se descargó el evento para tu calendario.")}}
+function sessions(){var ss=mySessions(),now=Date.now(),up=ss.filter(function(x){return when(x)>now}),past=ss.filter(function(x){return when(x)<=now}).reverse();
+ function card(x){var d=delOf(x.id);return '<div class="card"><div class="row1"><div><h4>'+esc(x.type)+'</h4><p class="up meta">'+X.fmt(x.date,true)+' · '+x.time+(x.set?" · "+esc(x.set):"")+'</p></div>'+stTag(x.status)+'</div>'+(x.note?'<p class="it mute" style="margin-top:8px">«'+esc(x.note)+'»</p>':'')+'<div class="acts">'+(when(x)>now?'<button class="lnk" data-ics="'+x.id+'">Agregar al calendario</button>':'')+(d?'<a class="lnk lt" href="#/app/entregas">Entrega: '+(d.status==="entregada"?"lista":"estimada "+X.fmt(d.due))+'</a>':'')+'</div></div>'}
+ shell("sesiones",'<div class="pad"><span class="cap">Tu historia con snasfotos</span><h1 class="h3">Sesiones</h1><a class="btn full" href="#/app/reservar" style="margin:8px 0 10px">Reservar nueva sesión</a><div class="secT"><span class="cap">Próximas</span><em class="it mute">'+up.length+'</em></div>'+(up.map(card).join("")||'<p class="empty">Ninguna por ahora.</p>')+'<div class="secT"><span class="cap">Anteriores</span><em class="it mute">'+past.length+'</em></div>'+(past.map(card).join("")||'<p class="empty">Aún no hay sesiones anteriores.</p>')+'</div>');
+ $$("[data-ics]").forEach(function(b){b.onclick=function(){var x=S().sessions.filter(function(y){return y.id===b.dataset.ics})[0];X.ics(x,"Sesión snasfotos · "+x.type);toast("Se descargó el evento para tu calendario.")}})}
+var calM=null,calSel=null;
+function calendar(){var ss=mySessions(),dls=S().deliveries.filter(function(d){return ss.some(function(x){return x.id===d.sessionId})});
+ if(!calM){var nx=ss.filter(function(x){return when(x)>Date.now()})[0];var b=nx?X.parse(nx.date):new Date();calM=new Date(b.getFullYear(),b.getMonth(),1)}
+ var y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-((first.getDay()+6)%7)),today=X.iso(new Date()),cells="";
+ for(var i=0;i<42;i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=X.iso(d),hasS=ss.some(function(x){return x.date===k}),hasD=dls.some(function(x){return x.due===k}),hasX=X.XMAS.indexOf(k)>=0;
+  cells+='<button class="d'+(d.getMonth()!==m?" out":"")+(k===today?" today":"")+(k===calSel?" sel":"")+'" data-k="'+k+'">'+d.getDate()+'<span class="dots">'+(hasS?'<i></i>':'')+(hasD?'<i class="dl"></i>':'')+(hasX&&!hasS?'<i class="xm"></i>':'')+'</span></button>'}
+ var items="";if(calSel){var a=ss.filter(function(x){return x.date===calSel}),b=dls.filter(function(x){return x.due===calSel});
+  items='<div class="secT"><span class="cap">'+X.fmt(calSel,true)+'</span></div>'+a.map(function(x){return '<div class="card"><div class="row1"><div><h4>'+esc(x.type)+'</h4><p class="up meta">'+x.time+(x.set?" · "+esc(x.set):"")+'</p></div>'+stTag(x.status)+'</div></div>'}).join("")+b.map(function(x){var s=ss.filter(function(y){return y.id===x.sessionId})[0];return '<div class="card"><h4>Entrega</h4><p class="up meta">'+esc(s.type)+' · '+(x.status==="entregada"?"entregada":"estimada")+'</p></div>'}).join("")+(X.XMAS.indexOf(calSel)>=0&&!a.length?'<div class="card"><h4>Navidad</h4><p class="up meta">Día de minisesiones · <a href="#/app/reservar">reservar</a></p></div>':'')+(!a.length&&!b.length&&X.XMAS.indexOf(calSel)<0?'<p class="empty">Nada este día.</p>':'')}
+ shell("calendario",'<div class="pad"><span class="cap">Tu calendario</span><div class="cal"><div class="mh"><button id="pv" aria-label="Mes anterior">←</button><b>'+X.MESL[m]+' '+y+'</b><button id="nx" aria-label="Mes siguiente">→</button></div><div class="gr">'+["lun","mar","mié","jue","vie","sáb","dom"].map(function(x){return '<span class="dn">'+x+'</span>'}).join("")+cells+'</div></div><div class="legend"><span><i></i>Tus sesiones</span><span><i class="dl"></i>Entregas</span><span><i class="xm"></i>Días de Navidad</span></div>'+items+'</div>');
+ $("#pv").onclick=function(){calM=new Date(y,m-1,1);calSel=null;calendar()};$("#nx").onclick=function(){calM=new Date(y,m+1,1);calSel=null;calendar()};
+ $$(".cal .d").forEach(function(b){b.onclick=function(){calSel=b.dataset.k;calendar()}})}
+function deliveries(){var ss=mySessions(),list=S().deliveries.filter(function(d){return ss.some(function(x){return x.id===d.sessionId})}).sort(function(a,b){return a.due<b.due?1:-1});
+ shell("entregas",'<div class="pad"><span class="cap">Tus galerías</span><h1 class="h3">Entregas</h1><p class="sub">Cada galería se entrega en Pixieset</p><div style="border-top:1px solid var(--ink)">'+(list.map(function(d){var s=ss.filter(function(x){return x.id===d.sessionId})[0];return '<div class="dl-row"><div><h4>'+esc(s.type)+'</h4><small>Sesión: '+X.fmt(s.date,true)+'</small><small>'+(d.status==="entregada"?"Entregada · "+X.fmt(d.due):"Entrega estimada · "+X.fmt(d.due))+'</small>'+(d.link?'<span class="link">'+esc(d.link.replace("https://",""))+'</span>':'')+'</div>'+(d.status==="entregada"?'<button class="btn sm" data-l="'+esc(d.link)+'">Abrir</button>':'<span class="st wait">En camino</span>')+'</div>'}).join("")||'<p class="empty">Tus galerías aparecerán aquí después de cada sesión.</p>')+'</div></div>');
+ $$("[data-l]").forEach(function(b){b.onclick=function(){toast("En la versión real abre la galería privada en Pixieset.")}})}
+function direct(){var c=me(),s=S(),t=s.threads.filter(function(x){return x.id===c.id})[0];if(!t){t={id:c.id,name:c.name,msgs:[]};s.threads.unshift(t);X.save()}
+ shell("directo",'<div class="thread"><div class="pad" style="padding-bottom:4px"><span class="cap">Línea directa</span><p class="sub" style="margin:6px 0 0">Luis y Stephany · solo clientes</p></div><div class="msgs" id="dm"></div><form id="df"><input id="di" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn sm">Enviar</button></form></div>');
+ function draw(){var th=S().threads.filter(function(x){return x.id===c.id})[0];$("#dm").innerHTML=th.msgs.map(function(m){return '<div class="b '+(m[0]==="c"?"me":"bot")+'">'+esc(m[1])+'</div>'}).join("")||'<p class="empty" style="text-align:center">Escríbenos cuando quieras.</p>';scrollTo(0,D.body.scrollHeight)}
+ draw();$("#df").onsubmit=function(e){e.preventDefault();var v=$("#di").value.trim();if(!v)return;var th=S().threads.filter(function(x){return x.id===c.id})[0];th.msgs.push(["c",v]);th.unread=true;X.save();$("#di").value="";draw()}}
+function profile(){var c=me();var P={google:["Google",GLOGO],apple:["Apple",ALOGO],password:["Contraseña",""]};
+ app.innerHTML=head(backBtn("#/app/inicio"))+'<main><div class="pad"><span class="cap">Tu cuenta</span><h1 class="h3">'+esc(c.name)+'</h1><div class="ledger" style="margin-top:12px"><div><span>Correo</span><b>'+esc(c.email)+'</b></div><div><span>WhatsApp</span><b>'+esc(c.phone)+'</b></div><div><span>Cliente desde</span><b>'+X.fmt(c.since,true)+'</b></div><div><span>Nº de cliente</span><b>'+esc(c.no)+'</b></div></div>'+
+ '<span class="cap">Formas de entrar</span><div style="margin:8px 0 22px">'+["google","apple"].map(function(k){var on=c.providers.indexOf(k)>=0;return '<div class="prov"><span>'+P[k][0]+'</span>'+(on?'<span class="st ok">Vinculada</span>':'<button class="lnk" data-link="'+k+'">Vincular</button>')+'</div>'}).join("")+(c.pw?'<div class="prov"><span>Contraseña</span><span class="st ok">Activa</span></div>':'')+'</div>'+
+ '<button class="btn lt full" id="out">Cerrar sesión</button><button class="lnk lt" id="rs" style="display:block;margin:22px auto 0">Reiniciar la demostración</button></div></main>';
+ $$("[data-link]").forEach(function(b){b.onclick=function(){var k=b.dataset.link;ssoSheet(k,function(){if(c.providers.indexOf(k)<0)c.providers.push(k);X.save();profile();toast((k==="google"?"Google":"Apple")+" vinculado.")},{email:c.email,name:c.name})}});
+ $("#out").onclick=function(){S().me=null;X.save();go("#/")};
+ $("#rs").onclick=function(){if(confirm("¿Reiniciar todos los datos de la demostración en este navegador?")){X.reset();sessionStorage.clear();go("#/")}}}
+
+/* ======== rutas ======== */
+function route(){var h=location.hash||"#/";scrollTo(0,0);chat.gen++;
+ if(h.indexOf("#/app/")===0){if(!me()){go("#/entrar");return}var p=h.slice(6);
+  if(p==="reservar"){if(!bk||bk.lead)bk=newBk(false);booking();return}bk=null;
+  ({inicio:home,sesiones:sessions,calendario:calendar,entregas:deliveries,directo:direct,perfil:profile}[p]||home)();return}
+ if(me()&&(h==="#/"||h==="#/entrar")){go("#/app/inicio");return}
+ if(h==="#/entrar")return login();
+ if(h==="#/activar")return activate();
+ if(h==="#/asistente")return assistant();
+ if(h==="#/reservar"){if(!bk||!bk.lead)bk=newBk(true);return booking()}
+ if(h==="#/espera")return waiting();
+ welcome()}
+addEventListener("hashchange",route);
+addEventListener("storage",function(e){if(e.key!==X.KEY)return;X.reload();var h=location.hash;if(h==="#/espera"||h==="#/app/directo"||h==="#/app/sesiones"||h==="#/app/inicio"||h==="#/app/entregas")route()});
+route();
+})();
+</script>
+</body>
+</html>

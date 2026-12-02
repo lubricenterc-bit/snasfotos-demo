@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>snasfotos · Estudio (demostración)</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.top{position:sticky;top:0;z-index:40;background:rgba(237,237,235,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.top .in{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;height:58px}
+.dash{max-width:1320px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:1000px){.dash{grid-template-columns:220px minmax(0,1fr)}}
+.side{background:var(--w);padding:24px 20px;align-self:start}
+@media(min-width:1000px){.side{position:sticky;top:82px}}
+.who{display:flex;gap:10px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.mono{display:inline-grid;place-items:center;width:30px;height:38px;border:1px solid var(--ink);border-radius:50%;font:italic 400 15px/1 var(--c);flex:none}
+.side nav{display:flex;flex-direction:column;margin-top:14px}
+.side nav button{display:flex;justify-content:space-between;align-items:center;padding:11px 0;font:700 10px/1 var(--a);font-stretch:112%;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--hair2);text-align:left}
+.side nav button.on{color:var(--ink)}
+.side nav button em{font:800 10px/1 var(--a);font-style:normal;background:var(--ink);color:#fff;padding:4px 6px;min-width:20px;text-align:center}
+.side nav button em:empty{display:none}
+@media(max-width:999px){.side nav{flex-direction:row;overflow-x:auto;gap:18px;scrollbar-width:none}.side nav button{border:0;white-space:nowrap;gap:6px}.side nav::-webkit-scrollbar{display:none}}
+.main{background:var(--w);padding:clamp(22px,4vw,44px);min-height:640px}
+.pan{display:none}.pan.on{display:block}
+.ph2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding-bottom:22px;border-bottom:1.5px solid var(--ink)}
+.ph2 .cond{display:block;font-size:clamp(40px,5vw,64px)}
+.ph2 .wide{display:block;font-size:clamp(26px,3.4vw,42px)}
+.ph2 .star{width:60px;height:60px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--hair)}
+@media(min-width:900px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kp div{padding:16px 12px 22px 0}
+.kp b{display:block;font:800 clamp(32px,4vw,48px)/1 var(--a);font-stretch:125%}
+.kp span{display:block;margin-top:7px;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);line-height:1.45;max-width:180px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}
+@media(min-width:900px){.g2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.ct em{font:italic 400 15px/1 var(--c);color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--hair2)}
+.row h4{font:800 13px/1.2 var(--a);font-stretch:112%;text-transform:uppercase}
+.row small{display:block;font-size:11.5px;color:var(--mute);line-height:1.5}
+.row .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.fresh{animation:fl 2.6s var(--e)}
+@keyframes fl{0%{background:var(--soft)}100%{background:transparent}}
+.pe{padding:16px 0;border-bottom:1px solid var(--hair2)}
+.pe h4{font:400 30px/.9 var(--c);text-transform:uppercase}
+.pe p{font-size:12.5px;color:var(--ink2);margin-top:8px}
+.funnel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px;border-top:1.5px solid var(--ink)}
+@media(min-width:900px){.funnel{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fcol{padding:14px 14px 18px 0;border-right:1px solid var(--hair2)}
+.fcol:last-child{border-right:0}
+.fcol .n{font:800 40px/1 var(--a);font-stretch:125%}
+.fcol .bar{height:3px;background:var(--hair2);margin:12px 0}
+.fcol .bar i{display:block;height:100%;background:var(--ink)}
+.fcol ul{list-style:none}
+.fcol li{padding:8px 0;border-top:1px solid var(--hair2);font-size:12px}
+.fcol li small{display:block;color:var(--mute);font-size:11px}
+.fcol.cli{background:var(--soft);padding-left:14px}
+.callout{margin-top:26px;padding:16px 18px;background:var(--ink);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.callout .star{width:40px;height:40px;color:#fff}
+.callout p{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.tbl{width:100%;border-collapse:collapse;margin-top:20px}
+.tbl th{text-align:left;font:700 9px/1 var(--a);font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:10px 8px 10px 0;border-bottom:1px solid var(--ink)}
+.tbl td{padding:12px 8px 12px 0;border-bottom:1px solid var(--hair2);font-size:12.5px;vertical-align:middle}
+.tbl td.code{font:700 12.5px/1 var(--a);font-stretch:112%;letter-spacing:.12em}
+@media(max-width:700px){.tbl .hm{display:none}}
+.days{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 6px}
+.days button{font:700 9.5px/1 var(--a);font-stretch:112%;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:6px 0;border-bottom:1.5px solid transparent}
+.days button.on{color:var(--ink);border-color:var(--ink)}
+.ag{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--hair2);font-size:12.5px;align-items:center}
+.ag time{color:var(--mute);font-weight:600}
+.ag b{font-weight:700;text-transform:uppercase;font-size:11.5px}
+.ag .free{font:italic 400 15px/1 var(--c);color:var(--mute)}
+.inbox{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}
+@media(min-width:900px){.inbox{grid-template-columns:240px minmax(0,1fr)}}
+.th{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--hair2)}
+.th b{display:block;font:800 12px/1.2 var(--a);font-stretch:112%;text-transform:uppercase}
+.th small{display:block;color:var(--mute);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th.on b:before{content:"● ";font-size:8px;vertical-align:2px}
+.th.new b:after{content:" · nuevo";font-weight:400;color:var(--mute);text-transform:none}
+.conv{border:1px solid var(--hair);display:flex;flex-direction:column;min-height:360px}
+.conv .msgs{flex:1;display:flex;flex-direction:column;gap:7px;padding:14px}
+.conv form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--hair2)}
+.conv input{flex:1;border:1px solid var(--hair);padding:10px 12px;font-size:14px;outline:none;border-radius:0}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demostración · no es el sitio oficial de snasfotos · <a href="../">ver la app del cliente</a></div>
+<header class="top"><div class="in"><a class="logo" href="../">snas<i>fotos.</i></a><span class="tr">Estudio</span></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 100 100"><g transform="translate(50 50)" stroke="currentColor" stroke-width="2.4"><line y1="-48" y2="48"/><line y1="-48" y2="48" transform="rotate(11.25)"/><line y1="-48" y2="48" transform="rotate(22.5)"/><line y1="-48" y2="48" transform="rotate(33.75)"/><line y1="-48" y2="48" transform="rotate(45)"/><line y1="-48" y2="48" transform="rotate(56.25)"/><line y1="-48" y2="48" transform="rotate(67.5)"/><line y1="-48" y2="48" transform="rotate(78.75)"/><line y1="-48" y2="48" transform="rotate(90)"/><line y1="-48" y2="48" transform="rotate(101.25)"/><line y1="-48" y2="48" transform="rotate(112.5)"/><line y1="-48" y2="48" transform="rotate(123.75)"/><line y1="-48" y2="48" transform="rotate(135)"/><line y1="-48" y2="48" transform="rotate(146.25)"/><line y1="-48" y2="48" transform="rotate(157.5)"/><line y1="-48" y2="48" transform="rotate(168.75)"/></g></symbol></defs></svg>
+<div class="dash">
+  <aside class="side">
+    <div class="who"><span class="mono">Sf</span><div><b class="cap" style="display:block">Luis &amp; Stephany</b><span class="tr" style="letter-spacing:.24em">Estudio</span></div></div>
+    <nav id="dnav">
+      <button data-p="res" class="on">Resumen<em></em></button>
+      <button data-p="pay">Anticipos<em id="b-pay"></em></button>
+      <button data-p="leads">Leads<em></em></button>
+      <button data-p="cli">Clientes<em></em></button>
+      <button data-p="acc">Accesos<em></em></button>
+      <button data-p="ag">Agenda<em></em></button>
+      <button data-p="dir">Directo<em id="b-dir"></em></button>
+      <button data-p="del">Entregas<em id="b-del"></em></button>
+    </nav>
+  </aside>
+  <section class="main" id="main"></section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/store.js"></script>
+<script>
+(function(){
+"use strict";
+var D=document,X=window.SNAS,main=D.getElementById("main");
+function $(s,c){return(c||D).querySelector(s)}function $$(s,c){return Array.prototype.slice.call((c||D).querySelectorAll(s))}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var tT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("on")},3200)}
+function S(){return X.S}
+function star(){return '<svg class="star"><use href="#star"/></svg>'}
+function hd(a,b){return '<div class="ph2"><h2><span class="cond">'+a+'</span><span class="wide">'+b+'</span></h2>'+star()+'</div>'}
+var cur=(location.hash||"#res").slice(1),aday=X.XMAS[0],openT=null;
+function clientName(id){var c=S().clients.filter(function(x){return x.id===id})[0];return c?c.name:""}
+function addDays(isoS,n){var d=X.parse(isoS);d.setDate(d.getDate()+n);return X.iso(d)}
+function thread(id,name){var t=S().threads.filter(function(x){return x.id===id})[0];if(!t){t={id:id,name:name,msgs:[]};S().threads.unshift(t)}return t}
+
+function confirmPay(id){var s=S(),p=s.pays.filter(function(x){return x.id===id})[0];if(!p)return;s.pays=s.pays.filter(function(x){return x.id!==id});
+ if(p.clientId){var ss=s.sessions.filter(function(x){return x.id===p.sessionId})[0];if(ss)ss.status="confirmada";
+  s.deliveries.push({id:X.uid("d"),sessionId:p.sessionId,due:addDays(p.date,21),status:"pendiente",link:""});
+  thread(p.clientId,p.name).msgs.push(["s","Tu sesión del "+X.fmt(p.date)+" quedó confirmada. ¡Te esperamos!"]);
+  X.save();toast("Confirmada. "+p.name+" ya la ve en su app.")}
+ else{var sid=X.uid("s");s.sessions.push({id:sid,clientId:null,phone:p.phone,type:p.type,set:p.set,date:p.date,time:p.time,status:"confirmada"});
+  s.deliveries.push({id:X.uid("d"),sessionId:sid,due:addDays(p.date,21),status:"pendiente",link:""});
+  var c=X.genCode();s.codes.unshift({c:c,name:p.name,phone:p.phone,at:"ahora",st:"active",fresh:true});
+  X.save();toast("Confirmada. "+p.name+" recibe por WhatsApp su código "+c+".")}
+ render()}
+function deliver(id){var s=S(),d=s.deliveries.filter(function(x){return x.id===id})[0];if(!d)return;var ss=s.sessions.filter(function(x){return x.id===d.sessionId})[0];
+ d.status="entregada";d.due=X.iso(new Date());d.link="https://snasfotos.pixieset.com/demo-"+(ss.type.split(" ")[0].toLowerCase())+"-"+d.id.slice(-4);
+ if(ss.clientId)thread(ss.clientId,clientName(ss.clientId)).msgs.push(["s","Tu galería de "+ss.type.toLowerCase()+" ya está lista. La encuentras en Entregas."]);
+ X.save();toast("Galería marcada como entregada. El cliente ya ve el enlace.");render()}
+
+function payRows(){return S().pays.map(function(p){return '<div class="row'+(p.fresh?" fresh":"")+'"><div><h4>'+esc(p.name)+(p.clientId?' <span class="st">Cliente</span>':' <span class="st wait">Nuevo</span>')+'</h4><small>'+esc(p.type)+(p.set?" · "+esc(p.set):"")+' · '+X.fmt(p.date)+' · '+p.time+'</small><small>'+esc(p.method)+' · '+esc(p.phone)+' · '+X.ago(p.at)+'</small></div><div class="acts"><button class="btn sm" data-ok="'+p.id+'">'+(p.clientId?"Confirmar":"Confirmar y emitir código")+'</button><button class="btn sm lt" data-rv="'+p.id+'">Comprobante</button></div></div>'}).join("")||'<p class="empty">No hay anticipos pendientes.</p>'}
+
+function render(){var s=S();
+ var tot=0,occ=0;X.XMAS.forEach(function(d){X.TIMES.forEach(function(t){tot++;if(s.taken[d+"|"+t])occ++})});
+ var unread=s.threads.filter(function(t){var l=t.msgs[t.msgs.length-1];return l&&l[0]==="c"}).length,pend=s.deliveries.filter(function(d){return d.status==="pendiente"}).length;
+ $("#b-pay").textContent=s.pays.length||"";$("#b-dir").textContent=unread||"";$("#b-del").textContent=pend||"";
+ $$("#dnav button").forEach(function(b){b.classList.toggle("on",b.dataset.p===cur)});
+ var h="";
+ if(cur==="res"){h=hd("Buenos días,","Luis y Stephany")+'<div class="kp"><div><b>'+(s.leads.talkN+s.leads.filtN+s.leads.talk.length+s.leads.filt.length)+'</b><span>leads atendidos por el asistente</span></div><div><b>'+s.clients.length+'</b><span>clientes con acceso a la app</span></div><div><b>'+s.pays.length+'</b><span>anticipos por confirmar</span></div><div><b>'+Math.round(occ/tot*100)+'%</b><span>temporada de Navidad reservada</span></div></div>'+
+  '<div class="g2"><div><div class="ct"><span class="cap">Anticipos por confirmar</span><em>un toque</em></div>'+payRows()+'</div><div><div class="ct"><span class="cap">Atención personal</span><em>superaron el filtro</em></div>'+s.vips.map(function(v){return '<div class="pe'+(v.fresh?" fresh":"")+'"><h4>'+esc(v.name)+'</h4><p class="cap" style="color:var(--mute);margin-top:6px">'+esc(v.meta)+'</p><p>'+esc(v.sum)+'</p><p style="margin-top:10px"><button class="lnk" data-wa>Responder por WhatsApp</button></p></div>'}).join("")+'</div></div>';
+  s.vips.forEach(function(v){v.fresh=false})}
+ if(cur==="pay")h=hd("Anticipos por","confirmar")+'<p class="up" style="margin-top:18px;color:var(--ink2)"><b>Clientes nuevos</b> | al confirmar reciben su código de acceso. <b>Clientes</b> | la sesión pasa a confirmada en su app.</p>'+payRows();
+ if(cur==="leads"){var F=s.leads,cl=s.clients.map(function(c){return[c.name,"Acceso activo"]}),res=s.pays.filter(function(p){return !p.clientId}).map(function(p){return[p.name,"Anticipo por confirmar"]}),cols=[["Conversando",F.talk,F.talkN],["Filtrados",F.filt,F.filtN],["Reservaron",res,0],["Clientes",cl,0]],mx=F.talk.length+F.talkN;
+  h=hd("El","embudo")+'<div class="funnel">'+cols.map(function(c,i){var n=c[1].length+c[2];return '<div class="fcol'+(i===3?" cli":"")+'"><span class="cap">'+c[0]+'</span><div class="n">'+n+'</div><div class="bar"><i style="width:'+Math.max(4,Math.min(100,Math.round(n/mx*100)))+'%"></i></div><ul>'+c[1].slice(0,5).map(function(l){return '<li>'+esc(l[0])+'<small>'+esc(l[1])+'</small></li>'}).join("")+'</ul>'+(i===3?'<p class="it" style="margin-top:10px">Solo aquí hay usuario</p>':'')+'</div>'}).join("")+'</div><div class="callout">'+star()+'<p><b>Exclusividad</b> | solo quien reserva recibe usuario. El resto se atiende sin ocupar su WhatsApp ni el interior de la app.</p></div>'}
+ if(cur==="cli")h=hd("Clientes con","acceso")+'<table class="tbl"><thead><tr><th>Cliente</th><th class="hm">Correo</th><th>Entra con</th><th>Sesiones</th></tr></thead><tbody>'+s.clients.map(function(c){var n=s.sessions.filter(function(x){return x.clientId===c.id}).length;return '<tr><td><b>'+esc(c.name)+'</b><br><small class="mute">Nº '+esc(c.no)+' · desde '+X.fmt(c.since)+'</small></td><td class="hm">'+esc(c.email)+'</td><td>'+c.providers.concat(c.pw?["contraseña"]:[]).filter(function(v,i,a){return a.indexOf(v)===i&&v!=="password"}).map(function(p){return '<span class="st">'+(p==="google"?"Google":p==="apple"?"Apple":p)+'</span>'}).join(" ")+'</td><td>'+n+'</td></tr>'}).join("")+'</tbody></table>';
+ if(cur==="acc"){var SL={active:["Activo","wait"],used:["Activado","ok"],expired:["Vencido","off"],revoked:["Revocado","off"]};
+  h=hd("Códigos de","acceso")+'<p class="up" style="margin-top:18px;color:var(--ink2)"><b>Reglas</b> | un solo uso · válido 72 horas · ligado al número del cliente.</p><table class="tbl"><thead><tr><th>Código</th><th>Cliente</th><th class="hm">Emitido</th><th>Estado</th><th></th></tr></thead><tbody>'+s.codes.map(function(c,i){var st=SL[c.st];return '<tr class="'+(c.fresh?"fresh":"")+'"><td class="code">'+c.c+'</td><td>'+esc(c.name)+'</td><td class="hm">'+esc(c.at)+'</td><td><span class="st '+st[1]+'">'+st[0]+'</span></td><td style="text-align:right">'+(c.st==="active"?'<button class="lnk" data-re="'+i+'">Reenviar</button> &nbsp; <button class="lnk lt" data-rk="'+i+'">Revocar</button>':c.st==="expired"?'<button class="lnk" data-nw="'+i+'">Emitir nuevo</button>':'')+'</td></tr>'}).join("")+'</tbody></table>';
+  s.codes.forEach(function(c){c.fresh=false})}
+ if(cur==="ag"){var ups=s.sessions.filter(function(x){return X.XMAS.indexOf(x.date)<0&&x.status!=="realizada"}).sort(function(a,b){return(a.date+a.time)<(b.date+b.time)?-1:1});
+  h=hd("Agenda de","Navidad")+'<div class="days">'+X.XMAS.map(function(d){return '<button data-d="'+d+'" class="'+(aday===d?"on":"")+'">'+X.fmt(d)+'</button>'}).join("")+'</div>'+X.TIMES.map(function(t){var who=s.taken[aday+"|"+t],sess=s.sessions.filter(function(x){return x.date===aday&&x.time===t})[0],nm=who?(clientName(who)||who):"",pend=s.pays.some(function(p){return p.date===aday&&p.time===t});return '<div class="ag"><time>'+t+'</time>'+(who?'<b>'+esc(nm)+'</b><span class="st'+(pend?" wait":"")+'">'+(pend?"Por confirmar":"Reservado")+'</span>':'<span class="free">libre</span><span></span>')+'</div>'}).join("")+
+  '<div class="ct" style="margin-top:34px"><span class="cap">Otras sesiones</span><em>fuera de Navidad</em></div>'+(ups.map(function(x){return '<div class="row"><div><h4>'+esc(clientName(x.clientId)||x.phone)+'</h4><small>'+esc(x.type)+' · '+X.fmt(x.date)+' · '+x.time+'</small></div><span class="st '+(x.status==="confirmada"?"ok":"wait")+'">'+x.status+'</span></div>'}).join("")||'<p class="empty">Ninguna.</p>')}
+ if(cur==="dir")h=hd("Línea","directa")+'<p class="up" style="margin-top:18px;color:var(--ink2)">Solo escriben aquí clientes con acceso.</p><div class="inbox"><div id="threads"></div><div class="conv"><div class="msgs" id="dm"></div><form id="df"><input id="di" placeholder="Responder…" autocomplete="off"><button class="btn sm">Enviar</button></form></div></div>';
+ if(cur==="del")h=hd("Entregas por","Pixieset")+'<p class="up" style="margin-top:18px;color:var(--ink2)">Al marcar una galería como entregada, el cliente ve el enlace en su app y recibe un aviso.</p>'+s.deliveries.slice().sort(function(a,b){return a.status===b.status?(a.due<b.due?-1:1):(a.status==="pendiente"?-1:1)}).map(function(d){var ss=s.sessions.filter(function(x){return x.id===d.sessionId})[0];return '<div class="row"><div><h4>'+esc(clientName(ss.clientId)||ss.phone)+'</h4><small>'+esc(ss.type)+' · sesión '+X.fmt(ss.date)+'</small><small>'+(d.status==="entregada"?"Entregada "+X.fmt(d.due)+" · "+esc(d.link.replace("https://","")):"Estimada "+X.fmt(d.due))+'</small></div>'+(d.status==="entregada"?'<span class="it">Entregada</span>':'<button class="btn sm" data-dl="'+d.id+'">Marcar entregada</button>')+'</div>'}).join("");
+ main.innerHTML='<div style="animation:fade .4s">'+h+'<p class="tr" style="margin-top:40px">Datos de ejemplo · se guardan solo en este navegador</p></div>';
+ s.pays.forEach(function(p){p.fresh=false});
+ $$("[data-ok]").forEach(function(b){b.onclick=function(){confirmPay(b.dataset.ok)}});
+ $$("[data-rv]").forEach(function(b){b.onclick=function(){toast("Se abre el comprobante para revisarlo.")}});
+ $$("[data-wa]").forEach(function(b){b.onclick=function(){toast("Se abre WhatsApp con el resumen a la vista.")}});
+ $$("[data-re]").forEach(function(b){b.onclick=function(){toast("Código reenviado por WhatsApp.")}});
+ $$("[data-rk]").forEach(function(b){b.onclick=function(){S().codes[+b.dataset.rk].st="revoked";X.save();render();toast("Código revocado.")}});
+ $$("[data-nw]").forEach(function(b){b.onclick=function(){var o=S().codes[+b.dataset.nw];S().codes.unshift({c:X.genCode(),name:o.name,phone:o.phone,at:"ahora",st:"active",fresh:true});X.save();render();toast("Nuevo código emitido para "+o.name+".")}});
+ $$("[data-d]").forEach(function(b){b.onclick=function(){aday=b.dataset.d;render()}});
+ $$("[data-dl]").forEach(function(b){b.onclick=function(){deliver(b.dataset.dl)}});
+ if(cur==="dir")threads()}
+function threads(){var s=S();if(!s.threads.length){$("#threads").innerHTML='<p class="empty">Sin mensajes.</p>';return}
+ if(!openT||!s.threads.some(function(t){return t.id===openT}))openT=s.threads[0].id;
+ $("#threads").innerHTML=s.threads.map(function(t){var l=t.msgs[t.msgs.length-1]||["",""];return '<button class="th'+(t.id===openT?" on":"")+(l[0]==="c"?" new":"")+'" data-th="'+t.id+'"><b>'+esc(t.name)+'</b><small>'+esc(l[1])+'</small></button>'}).join("");
+ $$("[data-th]").forEach(function(b){b.onclick=function(){openT=b.dataset.th;threads()}});
+ var t=s.threads.filter(function(x){return x.id===openT})[0];
+ $("#dm").innerHTML=t.msgs.map(function(m){return '<div class="b '+(m[0]==="s"?"me":"bot")+'">'+esc(m[1])+'</div>'}).join("");
+ $("#df").onsubmit=function(e){e.preventDefault();var v=$("#di").value.trim();if(!v)return;t.msgs.push(["s",v]);X.save();$("#di").value="";render();toast("Enviado a "+t.name+".")}}
+$$("#dnav button").forEach(function(b){b.onclick=function(){cur=b.dataset.p;history.replaceState(null,"","#"+cur);render()}});
+addEventListener("hashchange",function(){var h=location.hash.slice(1);if(h&&h!==cur){cur=h;render()}});
+addEventListener("storage",function(e){if(e.key===X.KEY){X.reload();if(!(cur==="dir"&&D.activeElement&&D.activeElement.id==="di"))render()}});
+render();
+})();
+</script>
+</body>
+</html>
